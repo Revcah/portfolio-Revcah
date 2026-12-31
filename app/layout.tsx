@@ -15,35 +15,38 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = "https://revcah.vercel.app";
 const title = "REVCAH — Muhamad Reva Cahyadi | Full-Stack Developer";
 const description =
   "Portfolio of Muhamad Reva Cahyadi (Revcah), a Full-Stack Developer from Jakarta building responsive websites and web applications with Next.js, React, and Supabase. KMIPN VIII 2026 national finalist, open for internships.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title,
   description,
   keywords: [
     "Muhamad Reva Cahyadi", "Revcah", "Full-Stack Developer", "Jakarta",
     "Next.js", "React", "React Native", "Supabase", "portfolio", "KMIPN",
   ],
-  authors: [{ name: "Muhamad Reva Cahyadi" }],
+  authors: [{ name: "Muhamad Reva Cahyadi", url: siteUrl }],
   creator: "Muhamad Reva Cahyadi",
-  alternates: { canonical: "/" },
+  alternates: { canonical: siteUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "en_US",
     alternateLocale: ["id_ID"],
+    url: siteUrl,
     title,
     description,
     siteName: "REVCAH",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "REVCAH — Muhamad Reva Cahyadi, Full-Stack Developer, Jakarta" }],
+    images: [{ url: `${siteUrl}/og.jpg`, width: 1200, height: 630, alt: "REVCAH — Muhamad Reva Cahyadi, Full-Stack Developer, Jakarta" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og.jpg"],
+    images: [`${siteUrl}/og.jpg`],
   },
 };
 
@@ -58,6 +61,8 @@ const jsonLd = {
   "@type": "Person",
   name: "Muhamad Reva Cahyadi",
   alternateName: "Revcah",
+  url: siteUrl,
+  image: `${siteUrl}/og.jpg`,
   jobTitle: "Full-Stack Developer",
   email: "mailto:revchyd@gmail.com",
   address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
